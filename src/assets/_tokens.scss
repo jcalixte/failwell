@@ -5,7 +5,47 @@
  * (the Failure Signal). Contrast ratios measured against --color-bg / --color-surface.
  */
 
+@mixin dark-tokens {
+  color-scheme: dark;
+
+  --color-bg: #11141c;
+  --color-surface: #191e2a;
+  --color-surface-sunken: #141822;
+  --color-rule: #2a3142;
+  --color-border-strong: #6b7187; /* 3.4:1 on surface */
+
+  --color-ink: #ebe7dc; /* 14.9:1 */
+  --color-ink-muted: #a5aabb; /* 7.2:1 on surface */
+
+  --color-primary: #a9bbff; /* 8.9:1 on surface */
+  --color-primary-hover: #c2cfff;
+  --color-on-primary: #11141c; /* 9.9:1 */
+  --color-primary-soft: #232a40;
+  --color-link: #a9bbff;
+  --color-focus: #a9bbff;
+
+  --color-track: #262d3e;
+  --color-actual: #7f95d9; /* 5.7:1 on surface */
+
+  --color-signal-fill: #f2b442;
+  --color-signal-text: #f2b442; /* 10:1 */
+  --color-signal-soft: #2b2414;
+
+  --color-success: #7fcf9f;
+  --color-success-soft: #1a2c22;
+  --color-danger: #ff8a7a;
+  --color-danger-soft: #34201e;
+
+  --color-backdrop: rgb(0 0 0 / 0.6);
+
+  --shadow-sheet: 0 0 0 1px rgb(0 0 0 / 0.2);
+  --shadow-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+}
+
+
 :root {
+  color-scheme: light;
+
   /* Type */
   --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
   --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
@@ -98,39 +138,16 @@
   --shadow-overlay: 0 24px 48px -12px rgb(27 36 64 / 0.35);
 }
 
+/*
+ * Theme choice lives on <html data-theme="light|dark"> (set by useTheme).
+ * Without the attribute ("system", or before JS runs) the OS preference wins.
+ */
+:root[data-theme='dark'] {
+  @include dark-tokens;
+}
+
 @media (prefers-color-scheme: dark) {
-  :root {
-    --color-bg: #11141c;
-    --color-surface: #191e2a;
-    --color-surface-sunken: #141822;
-    --color-rule: #2a3142;
-    --color-border-strong: #6b7187; /* 3.4:1 on surface */
-
-    --color-ink: #ebe7dc; /* 14.9:1 */
-    --color-ink-muted: #a5aabb; /* 7.2:1 on surface */
-
-    --color-primary: #a9bbff; /* 8.9:1 on surface */
-    --color-primary-hover: #c2cfff;
-    --color-on-primary: #11141c; /* 9.9:1 */
-    --color-primary-soft: #232a40;
-    --color-link: #a9bbff;
-    --color-focus: #a9bbff;
-
-    --color-track: #262d3e;
-    --color-actual: #7f95d9; /* 5.7:1 on surface */
-
-    --color-signal-fill: #f2b442;
-    --color-signal-text: #f2b442; /* 10:1 */
-    --color-signal-soft: #2b2414;
-
-    --color-success: #7fcf9f;
-    --color-success-soft: #1a2c22;
-    --color-danger: #ff8a7a;
-    --color-danger-soft: #34201e;
-
-    --color-backdrop: rgb(0 0 0 / 0.6);
-
-    --shadow-sheet: 0 0 0 1px rgb(0 0 0 / 0.2);
-    --shadow-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  :root:not([data-theme]) {
+    @include dark-tokens;
   }
 }
