@@ -18,21 +18,21 @@
   "dependencies": {
     "@fontsource/ibm-plex-mono": "^5.3.0",
     "@fontsource/ibm-plex-sans": "^5.3.0",
-    "@vueuse/core": "^10.11.1",
-    "@vueuse/math": "^10.11.1",
+    "@vueuse/core": "^15.1.0",
+    "@vueuse/math": "^15.1.0",
     "html-to-image": "^1.11.13",
     "md5": "^2.3.0",
-    "nanoid": "^5.1.16",
-    "pinia": "^2.3.1",
-    "pinia-plugin-persistedstate": "^3.2.3",
+    "nanoid": "^6.0.2",
+    "pinia": "^4.1.0",
+    "pinia-plugin-persistedstate": "^4.7.1",
     "suretype": "^3.3.1",
     "vue": "^3.5.46",
     "vue-diff": "^1.2.4",
-    "vue-router": "^4.6.5"
+    "vue-router": "^5.5.3"
   },
   "devDependencies": {
     "@faker-js/faker": "^10.6.0",
-    "@pinia/testing": "^0.1.7",
+    "@pinia/testing": "^2.0.2",
     "@rushstack/eslint-patch": "^1.16.1",
     "@tsconfig/node18": "^18.2.8",
     "@types/jsdom": "^30.0.0",

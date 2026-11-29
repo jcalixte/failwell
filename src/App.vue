@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import ThemeToggle from '@/components/ThemeToggle.vue'
 import { RouterLink, RouterView } from 'vue-router'
 </script>
 
@@ -11,7 +12,10 @@ import { RouterLink, RouterView } from 'vue-router'
           <img class="brand__logo" src="/loop.png" alt="" width="28" height="28" />
           <span class="brand__name">fail well</span>
         </router-link>
-        <router-link class="app-nav__link" :to="{ name: 'about' }">about</router-link>
+        <div class="app-nav__end">
+          <router-link class="app-nav__link" :to="{ name: 'about' }">about</router-link>
+          <ThemeToggle />
+        </div>
       </nav>
     </header>
 
@@ -87,6 +91,12 @@ import { RouterLink, RouterView } from 'vue-router'
   font-family: var(--font-mono);
   font-weight: 600;
   letter-spacing: -0.02em;
+}
+
+.app-nav__end {
+  display: flex;
+  align-items: center;
+  gap: var(--space-1);
 }
 
 .app-nav__link {

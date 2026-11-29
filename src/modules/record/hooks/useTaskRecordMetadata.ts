@@ -1,7 +1,6 @@
 import type { Recordable } from '@/modules/record/interfaces/recordable'
 import { formatDiffInMinutes } from '@/shared/format-date'
-import { toValue } from '@vueuse/core'
-import { computed, type ComputedRef } from 'vue'
+import { computed, toValue, type ComputedRef } from 'vue'
 
 export const useTaskRecordMetadata = (
   record: ComputedRef<Recordable | null>

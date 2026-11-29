@@ -4,7 +4,8 @@ import EstimationTimeArrival from '@/components/EstimationTimeArrival.vue'
 import { adaptStepsToTextarea } from '@/modules/task/infra/adaptStepsToTextarea'
 import { useTaskStore } from '@/modules/task/stores/useTask.store'
 import { logicOr } from '@vueuse/math'
-import { useMagicKeys, usePreferredDark, whenever } from '@vueuse/core'
+import { useMagicKeys, whenever } from '@vueuse/core'
+import { useTheme } from '@/shared/useTheme'
 import { computed, ref } from 'vue'
 
 const props = defineProps<{
@@ -44,8 +45,7 @@ const isNextDisabled = computed(
 
 const revisionCount = computed(() => task.value?.stepHistory.length ?? 0)
 
-const isDark = usePreferredDark()
-const diffTheme = computed(() => (isDark.value ? 'dark' : 'light'))
+const { resolved: diffTheme } = useTheme()
 
 const { n, p, right, left } = useMagicKeys()
 

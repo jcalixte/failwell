@@ -5,8 +5,17 @@
     <link rel="icon" href="/loop.png" />
     <meta name="viewport" content="width=device-width, initial-scale=1.0" />
     <meta name="description" content="Plan the steps, time the execution, learn from the gap." />
-    <meta name="theme-color" content="#f6f3ec" media="(prefers-color-scheme: light)" />
-    <meta name="theme-color" content="#11141c" media="(prefers-color-scheme: dark)" />
+    <meta name="theme-color" content="#f6f3ec" />
+    <script>
+      // Apply the saved theme before first paint (see src/shared/useTheme.ts).
+      var theme = localStorage.getItem('failwell-theme')
+      if (theme === 'light' || theme === 'dark') {
+        document.documentElement.setAttribute('data-theme', theme)
+      }
+      if (theme === 'dark' || (theme !== 'light' && matchMedia('(prefers-color-scheme: dark)').matches)) {
+        document.querySelector('meta[name="theme-color"]').setAttribute('content', '#11141c')
+      }
+    </script>
     <title>Fail Well</title>
   </head>
   <body>
