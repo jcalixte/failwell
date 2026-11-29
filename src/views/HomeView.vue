@@ -70,7 +70,10 @@ onUnmounted(() => {
   <div v-if="!hasTask" class="page hero">
     <section class="hero__intro" aria-labelledby="hero-title">
       <p class="eyebrow">a feedback loop for your work</p>
-      <h1 id="hero-title" class="hero__title">plan. run. fail well.</h1>
+      <h1 id="hero-title" class="hero__title">
+        <span class="hero__line">plan. run.</span>
+        <span class="hero__line">fail well.</span>
+      </h1>
       <p class="hero__lede">
         Write the steps of a task with the minutes you expect each to take, run
         them against the clock, then see exactly where reality drifted from the
@@ -161,15 +164,22 @@ onUnmounted(() => {
 }
 
 .hero__intro {
+  container-type: inline-size;
   display: grid;
   gap: var(--space-4);
   max-width: 40rem;
 }
 
 .hero__title {
-  font-size: var(--text-display);
+  /* Each line is 10 monospace glyphs ≈ 5.7em wide after tracking: shrink to fit the column so neither line wraps. */
+  font-size: min(var(--text-display), 100cqi / 5.8);
   line-height: 1;
   letter-spacing: -0.03em;
+}
+
+.hero__line {
+  display: block;
+  white-space: nowrap;
 }
 
 .hero__lede {
