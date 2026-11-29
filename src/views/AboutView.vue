@@ -21,16 +21,15 @@ import AppIcon from '@/components/AppIcon.vue'
     <section class="about__section" aria-labelledby="what">
       <h2 id="what">What is Fail Well?</h2>
       <p>
-        Fail Well helps developers and knowledge workers understand the gap
-        between their expectations and reality. When you plan a task, you
-        estimate how long each step will take. When you execute it, you discover
-        how long it actually takes. The difference between the two is where
-        learning happens.
+        Fail Well helps developers and other knowledge workers see the gap
+        between what they expected and what happened. You plan a task as a list
+        of steps, each with an estimate in minutes. Then you do the work with a
+        timer running and see how long each step really took. Most of what you
+        learn comes from the steps where the two numbers disagree.
       </p>
       <p>
-        This is not about being perfect. It's about being honest with yourself,
-        understanding your work better, and continuously improving your ability
-        to plan and execute.
+        Missing an estimate is normal here. The point is to look at the miss
+        honestly and plan the next task a little better.
       </p>
     </section>
 
@@ -54,9 +53,9 @@ import AppIcon from '@/components/AppIcon.vue'
         way to perform a task, including the expected time for each step.
       </p>
       <p>
-        When reality differs from the standard, it reveals an opportunity:
-        either the process can be improved, or the standard needs updating. This
-        continuous feedback loop is at the heart of
+        When reality differs from the standard, either the process can be
+        improved or the standard needs updating. Toyota calls this habit of
+        small, repeated improvements
         <strong
           ><a
             href="https://www.lean.org/lexicon-terms/kaizen/"
@@ -67,18 +66,15 @@ import AppIcon from '@/components/AppIcon.vue'
         >.
       </p>
       <p>
-        Fail Well brings this philosophy to knowledge work. By tracking your
-        planned steps and estimated times against actual execution, you create
-        your own feedback loop for improvement.
+        Fail Well applies the same idea to knowledge work. Your Plan plays the
+        part of the standard, and each Execution tells you whether to change how
+        you work or change the Plan.
       </p>
     </section>
 
     <section class="about__section" aria-labelledby="gap">
       <h2 id="gap">Understanding the gap</h2>
-      <p>
-        We often misjudge how long tasks will take. Sometimes we underestimate,
-        sometimes we overestimate. The reasons vary:
-      </p>
+      <p>Estimates miss in both directions, for reasons like these:</p>
       <ul class="about__list">
         <li>Unexpected complexity or dependencies</li>
         <li>Interruptions and context switching</li>
@@ -86,17 +82,18 @@ import AppIcon from '@/components/AppIcon.vue'
         <li>Missing prerequisites or unclear requirements</li>
       </ul>
       <p>
-        By recording these gaps systematically, patterns emerge. You start to
-        recognize which kinds of tasks you consistently misjudge, and why. This
-        self-awareness is the foundation of better planning and execution.
+        Record enough of these gaps and patterns show up. Maybe anything that
+        touches the database takes twice as long as you planned, or your review
+        steps always run over because that's when people interrupt you. Once you
+        know which kinds of tasks you misjudge, and why, you can plan for them.
       </p>
     </section>
 
     <section class="about__section" aria-labelledby="thinking">
-      <h2 id="thinking">A tool for critical thinking</h2>
+      <h2 id="thinking">Looking back on a task</h2>
       <p>
-        Fail Well encourages you to reflect on your own work. After completing a
-        task, review its history and ask yourself:
+        After a task, open its history and go through the steps that ran over or
+        finished early. Some questions that help:
       </p>
       <ul class="about__list">
         <li>Why did this step take longer than expected?</li>
@@ -105,102 +102,80 @@ import AppIcon from '@/components/AppIcon.vue'
         <li>Should I break this step into smaller parts?</li>
       </ul>
       <p>
-        This reflective practice turns routine work into a learning opportunity.
-        Over time, you develop a better intuition for estimating and a clearer
-        understanding of your own working patterns.
+        Ask them after every task and your estimates get better. You also find
+        out how you actually work, which is often not how you think you work.
       </p>
     </section>
 
     <section class="about__section" aria-labelledby="between">
       <h2 id="between">Between Team Leader and Team Member</h2>
       <p>
-        Fail Well is also a meeting point between a Team Member and their Team
-        Leader. At the Closing Ceremony, the Team Member writes a Learning: what
-        was missing from the Plan, what they learned, and what they will do
-        differently next time. When they choose to share it, that Learning
-        becomes the start of a conversation with their Team Leader.
+        Fail Well can also connect a Team Member with their Team Leader. At the
+        Closing Ceremony, the Team Member writes a Learning: what was missing
+        from the Plan, what they learned, and what they will do differently next
+        time. If they choose to share it, the Learning gives the two of them
+        something concrete to talk about.
       </p>
       <p>
-        That conversation is about the work, not the person. Together they ask
-        what got in the way, what the team can learn from it, and how to do
-        better next time. In the Toyota tradition, the leader&rsquo;s job is to
-        support the work and remove obstacles, not to grade it. Only the
-        Learning is shared, as text: the Plan, the Execution and their times
+        That conversation is about the work. They look at what got in the way
+        and what the team could change so it doesn't happen again. Only the
+        Learning is shared, as text. The Plan, the Execution and their times
         stay with the Team Member.
       </p>
       <p>
-        This follows another idea from the Toyota Production System: the
-        leader's job is to support the people doing the work and remove the
-        obstacles in their way. A gap between Plan and Execution is something to
-        solve together, never a score.
+        This comes from the Toyota Production System too: a leader's job is to
+        support the people doing the work and clear obstacles out of their way.
+        A gap between Plan and Execution is a problem for both of them to solve,
+        and nobody gets graded on it.
       </p>
     </section>
 
     <section class="about__section" aria-labelledby="not-micromanagement">
       <h2 id="not-micromanagement">This is not micromanagement</h2>
-      <p>Let's be clear about what Fail Well is <strong>not</strong>.</p>
       <p>
-        <strong>Micromanagement</strong> is when someone else tracks your time,
-        judges your performance, and uses that data against you. It creates
-        pressure, reduces autonomy, and often leads to gaming the system rather
-        than genuine improvement.
+        Micromanagement means someone else tracks your time, judges you on it
+        and uses the numbers against you. People under that kind of pressure
+        learn to game the numbers, and nobody improves.
       </p>
       <p>
-        <strong>Fail Well is the opposite.</strong> It's a personal tool for
-        self-reflection. You own the data. You decide what to track, what to
-        learn from it, and what to share. Nothing reaches anyone else unless you
-        choose to share it, and no one looks over your shoulder.
+        Fail Well works the other way round. You track your own work for your
+        own use, and you decide what to record and which Learnings, if any, to
+        share. Everything stays on your device: nothing goes to the cloud, and
+        nobody else sees your times.
       </p>
       <p>
-        The goal is to understand your work better, make more realistic plans,
-        and reduce the frustration that comes from consistently missing
-        estimates.
-      </p>
-      <p>
-        When you track your own work for your own benefit, you're practicing
-        <strong>self-management</strong>, not submitting to micromanagement. And
-        when you choose to share a Learning with your Team Leader, it opens a
-        conversation where they help you, not one where they judge you.
-      </p>
-      <p>
-        That's why Fail Well is local only: your data never goes to the cloud,
-        and you decide which Learnings to share.
+        What you get out of it is more realistic plans, and less of the
+        frustration of missing estimates without knowing why.
       </p>
     </section>
 
     <section class="about__section" aria-labelledby="getting-started">
       <h2 id="getting-started">Getting started</h2>
-      <p>Using Fail Well is simple:</p>
       <ol class="steps" role="list">
         <li>
           <span>
-            <strong>Create a task</strong> with a list of steps and time
-            estimates (in minutes).
+            Create a task: a list of steps, each with an estimate in minutes.
           </span>
         </li>
         <li>
           <span>
-            <strong>Record your execution</strong> by starting the timer and
-            marking steps as you complete them.
+            Start recording, and mark each step done as you finish it.
           </span>
         </li>
         <li>
           <span>
-            <strong>Review the results</strong> to see where your estimates were
-            accurate and where they diverged.
+            Review the results to see which estimates held and which didn't.
           </span>
         </li>
         <li>
           <span>
-            <strong>Duplicate and iterate</strong> on similar tasks to track
-            your improvement over time.
+            Next time you do similar work, duplicate the task and compare.
           </span>
         </li>
       </ol>
       <p>
-        Start with small, well-defined tasks. As you get comfortable with the
-        process, apply it to larger projects by breaking them into smaller
-        pieces.
+        Start with small, well-defined tasks. Once the habit sticks, take on
+        bigger projects by splitting them into tasks of that size.
       </p>
     </section>
 
