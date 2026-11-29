@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest'
 import EstimationTimeArrival from './EstimationTimeArrival.vue'
 
 describe('Estimation Time Arrival', () => {
-  it('renders an ETA tag and the estimation', () => {
+  it('renders an est tag and the estimation', () => {
     const wrapper = mount(EstimationTimeArrival, {
       props: {
         estimation: 4
@@ -17,7 +17,7 @@ describe('Estimation Time Arrival', () => {
     expect(tags.length).toBe(2)
     const [eta, label] = tags
 
-    expect(eta.text()).toEqual('ETA')
+    expect(eta.text()).toEqual('est')
     expect(label.text()).toEqual('4 minutes')
   })
 })
