@@ -67,20 +67,29 @@ const accessibleName = computed(
   }
 }
 
-.theme-icon-enter-active,
-.theme-icon-leave-active {
+/* Icon swap confirms the click: quick fade, a hint of scale, exit shorter. */
+.theme-icon-enter-active {
   transition:
     opacity var(--duration-fast) var(--ease-out),
     transform var(--duration-fast) var(--ease-out);
 }
 
-.theme-icon-enter-from {
-  opacity: 0;
-  transform: rotate(-45deg) scale(0.8);
+.theme-icon-leave-active {
+  transition:
+    opacity var(--duration-fast-exit) var(--ease-out),
+    transform var(--duration-fast-exit) var(--ease-out);
 }
 
+.theme-icon-enter-from,
 .theme-icon-leave-to {
   opacity: 0;
-  transform: rotate(45deg) scale(0.8);
+  transform: scale(0.96);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .theme-icon-enter-from,
+  .theme-icon-leave-to {
+    transform: none;
+  }
 }
 </style>

@@ -71,10 +71,21 @@ const stepLabel = (count: number) =>
     outline-offset: -2px;
   }
 
-  &:hover .ledger__arrow,
   &:focus-visible .ledger__arrow {
     opacity: 1;
-    transform: translateX(2px);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    &:hover .ledger__arrow {
+      opacity: 1;
+    }
+  }
+
+  @media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+    &:hover .ledger__arrow,
+    &:focus-visible .ledger__arrow {
+      transform: translateX(2px);
+    }
   }
 }
 
