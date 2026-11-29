@@ -51,6 +51,19 @@ describe('Task', () => {
     expect(Task.validate(task)).toEqual(true)
   })
 
+  it('trims leading and trailing spaces from the title', () => {
+    const task = new Task(faker.string.uuid(), '  my task \t')
+
+    expect(task.title).toEqual('my task')
+  })
+
+  it('is invalid with a blank title', () => {
+    const task = new Task(faker.string.uuid(), '   ')
+    task.editSteps(fixtureStep())
+
+    expect(Task.validate(task)).toEqual(false)
+  })
+
   it('calculates the total estimation of steps', () => {
     const task = new Task(faker.string.uuid(), faker.color.human())
 

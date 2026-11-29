@@ -4,14 +4,16 @@ import { toISODate } from '@/shared/types/date'
 
 export class Task implements Taskable {
   public readonly stepHistory: Stepable[][] = []
+  public readonly title: string
   public date = toISODate(new Date())
   public link: string | null = null
 
   constructor(
     public readonly id: string,
-    public readonly title: string,
+    title: string,
     history: Stepable[][] = []
   ) {
+    this.title = title.trim()
     this.stepHistory = history
   }
 

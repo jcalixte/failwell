@@ -85,7 +85,7 @@ const saveTask = () => {
   })
 }
 
-const isValid = computed(() => title.value && steps.value.length > 0)
+const isValid = computed(() => title.value.trim() && steps.value.length > 0)
 </script>
 
 <template>
