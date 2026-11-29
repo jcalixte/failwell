@@ -13,8 +13,11 @@ const task = taskStore.getTask(props.id)
 </script>
 
 <template>
-  <div class="edit-task">
-    <TaskForm v-if="task" :id="newId" :initial-task="task" />
-    <task-not-found v-else />
-  </div>
+  <TaskForm
+    v-if="task"
+    :id="newId"
+    :initial-task="task"
+    heading="Duplicate task"
+  />
+  <task-not-found v-else />
 </template>
