@@ -1,0 +1,136 @@
+/*
+ * Fail Well design tokens.
+ * Direction: a Toyota standardized-work sheet, drawn as a calm engineering
+ * logbook. Warm paper, navy ink, one amber signal colour reserved for variance
+ * (the Failure Signal). Contrast ratios measured against --color-bg / --color-surface.
+ */
+
+:root {
+  /* Type */
+  --font-mono: 'IBM Plex Mono', ui-monospace, 'SFMono-Regular', Menlo, monospace;
+  --font-sans: 'IBM Plex Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+
+  /* Modular scale, ratio 1.25, base 16px */
+  --text-xs: 0.75rem;
+  --text-sm: 0.875rem;
+  --text-base: 1rem;
+  --text-lg: 1.25rem;
+  --text-xl: 1.5625rem;
+  --text-2xl: clamp(1.5625rem, 1.2rem + 1.6vw, 1.953rem);
+  --text-3xl: clamp(1.953rem, 1.4rem + 2.6vw, 2.441rem);
+  --text-display: clamp(3rem, 1.6rem + 7vw, 5.96rem);
+
+  --leading-body: 1.55;
+  --leading-heading: 1.15;
+
+  /* Spacing, 4px base */
+  --space-1: 0.25rem;
+  --space-2: 0.5rem;
+  --space-3: 0.75rem;
+  --space-4: 1rem;
+  --space-5: 1.5rem;
+  --space-6: 2rem;
+  --space-7: 2.5rem;
+  --space-8: 3rem;
+  --space-9: 4rem;
+
+  --gutter: clamp(1rem, 4vw, 2rem);
+
+  /* Measures */
+  --measure-page: 64rem;
+  --measure-narrow: 40rem;
+  --measure-prose: 42rem;
+
+  /* Radius */
+  --radius-xs: 3px;
+  --radius-sm: 6px;
+  --radius-md: 10px;
+  --radius-pill: 999px;
+
+  /* Targets */
+  --target-min: 2.75rem; /* 44px */
+  --target-lg: 3.5rem;
+
+  /* Focus */
+  --focus-ring-width: 2px;
+  --focus-ring-offset: 2px;
+
+  /* Motion */
+  --duration-fast: 150ms;
+  --duration-base: 220ms;
+  --duration-slow: 300ms;
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  /* Colour: light */
+  --color-bg: #f6f3ec; /* paper */
+  --color-surface: #fffdf8;
+  --color-surface-sunken: #efebe1;
+  --color-rule: #ddd7c8; /* decorative hairlines */
+  --color-border-strong: #8a8577; /* 3.6:1 on surface, for control borders */
+
+  --color-ink: #1b2440; /* 13.8:1 on bg */
+  --color-ink-muted: #5b6275; /* 5.5:1 on bg */
+
+  --color-primary: #192a56; /* 13.7:1 on surface */
+  --color-primary-hover: #24396f;
+  --color-on-primary: #fffdf8;
+  --color-primary-soft: #e7e9f1;
+  --color-link: #192a56;
+  --color-focus: #3d5a99;
+
+  /* Variance bar: estimation track + actual fill */
+  --color-track: #e6e2d6;
+  --color-actual: #3d5a99; /* 6.6:1 on surface */
+
+  /* Signal: over the estimation. Fill for bars, text for words. */
+  --color-signal-fill: #b36b00; /* 3.8:1 on bg (UI) */
+  --color-signal-text: #8a4b00; /* 6.1:1 on bg */
+  --color-signal-soft: #fdf1dc;
+
+  --color-success: #2f6b4a; /* 6.2:1 */
+  --color-success-soft: #e3f0e7;
+  --color-danger: #a8261b; /* 7.0:1 */
+  --color-danger-soft: #f9e6e3;
+
+  --color-backdrop: rgb(27 36 64 / 0.45);
+
+  --shadow-sheet: 0 1px 0 rgb(27 36 64 / 0.04), 0 1px 3px rgb(27 36 64 / 0.06);
+  --shadow-overlay: 0 24px 48px -12px rgb(27 36 64 / 0.35);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --color-bg: #11141c;
+    --color-surface: #191e2a;
+    --color-surface-sunken: #141822;
+    --color-rule: #2a3142;
+    --color-border-strong: #6b7187; /* 3.4:1 on surface */
+
+    --color-ink: #ebe7dc; /* 14.9:1 */
+    --color-ink-muted: #a5aabb; /* 7.2:1 on surface */
+
+    --color-primary: #a9bbff; /* 8.9:1 on surface */
+    --color-primary-hover: #c2cfff;
+    --color-on-primary: #11141c; /* 9.9:1 */
+    --color-primary-soft: #232a40;
+    --color-link: #a9bbff;
+    --color-focus: #a9bbff;
+
+    --color-track: #262d3e;
+    --color-actual: #7f95d9; /* 5.7:1 on surface */
+
+    --color-signal-fill: #f2b442;
+    --color-signal-text: #f2b442; /* 10:1 */
+    --color-signal-soft: #2b2414;
+
+    --color-success: #7fcf9f;
+    --color-success-soft: #1a2c22;
+    --color-danger: #ff8a7a;
+    --color-danger-soft: #34201e;
+
+    --color-backdrop: rgb(0 0 0 / 0.6);
+
+    --shadow-sheet: 0 0 0 1px rgb(0 0 0 / 0.2);
+    --shadow-overlay: 0 24px 48px -12px rgb(0 0 0 / 0.7);
+  }
+}

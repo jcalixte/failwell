@@ -9,7 +9,10 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['icons/*.svg', 'loop.png'],
+      includeAssets: ['loop.png'],
+      workbox: {
+        globPatterns: ['**/*.{js,css,html,woff2}']
+      },
       manifest: {
         name: 'Fail Well',
         short_name: 'Fail Well',
