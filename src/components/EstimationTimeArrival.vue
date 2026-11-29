@@ -18,28 +18,30 @@ const label = computed(() => `${props.estimation} minutes`)
 .estimation-time-arrival {
   display: inline-flex;
   align-items: stretch;
-  border: 1px solid var(--color-rule);
+  border: 1px solid var(--color-border-strong);
   border-radius: var(--radius-pill);
   overflow: hidden;
   font-family: var(--font-mono);
-  font-size: var(--text-xs);
+  font-size: var(--text-sm);
   line-height: 1.2;
   white-space: nowrap;
 }
 
 .tag {
-  padding: var(--space-1) var(--space-2);
+  padding: var(--space-1) var(--space-3);
 }
 
 .tag--key {
-  background: var(--color-surface-sunken);
-  color: var(--color-ink-muted);
+  background: var(--color-primary);
+  color: var(--color-on-primary);
+  font-weight: 600;
   text-transform: uppercase;
   letter-spacing: 0.06em;
 }
 
 .tag--value {
   background: var(--color-surface);
-  font-weight: 600;
+  color: var(--color-ink);
+  font-weight: 700;
 }
 </style>
