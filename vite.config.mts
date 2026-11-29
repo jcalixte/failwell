@@ -9,7 +9,7 @@ export default defineConfig({
     vue(),
     VitePWA({
       registerType: 'autoUpdate',
-      includeAssets: ['loop.png'],
+      includeAssets: ['loop.png', 'favicon.svg', 'favicon.ico'],
       workbox: {
         globPatterns: ['**/*.{js,css,html,woff2}']
       },
