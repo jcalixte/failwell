@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from '@/components/AppIcon.vue'
 import TaskList from '@/modules/task/components/TaskList.vue'
 import { adaptTextareaToSteps } from '@/modules/task/infra/adaptStepsToTextarea'
 import { useTaskStore } from '@/modules/task/stores/useTask.store'
@@ -9,6 +10,12 @@ const taskStore = useTaskStore()
 const router = useRouter()
 
 const hasTask = computed(() => taskStore.tasks.length > 0)
+const taskCount = computed(() => taskStore.tasks.length)
+
+const example = `## Ship the login form
+- Write the failing test | 5
+- Make it pass | 15
+- Refactor | 5`
 
 const resetTasks = () => {
   if (window.confirm('Are you sure you want to clear all your tasks?')) {
@@ -60,104 +67,211 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <main>
-    <div class="content-tasks columns is-centered is-vcentered">
-      <div class="new-task-container column">
-        <section v-if="!hasTask" class="description-hint">
-          <h1 class="title is-3">Welcome to Fail Well</h1>
-          <p class="subtitle is-6">Track your feedback loops during tasks.</p>
-          <div class="content">
-            <p>
-              Plan your steps with time estimates, then record how long they
-              actually take. Compare planned vs actual to better understand what
-              went wrong and what can be improved.
-            </p>
-          </div>
-        </section>
-        <div class="buttons">
-          <router-link :to="{ name: 'new-task' }" class="button is-primary">
-            new task
-          </router-link>
-          <button v-if="hasTask" class="button is-danger" @click="resetTasks">
-            clear the list
-          </button>
-        </div>
-        <section class="message is-info paste-hint">
-          <div class="message-body">
-            <span>Paste a list of items to directly create a new task</span>
-            <button @click="handlePaste()" class="button is-info">Paste</button>
-          </div>
-        </section>
-      </div>
-      <task-list v-if="hasTask" class="column task-list" />
-    </div>
-    <!--
-    <footer>
-    <p>
-        Made with <img src="@/assets/icons/love.svg" alt="love" /> by
-        <a
-        href="http://github.com/jcalixte/loopycode"
-        target="_blank"
-        rel="noopener noreferrer"
-        >Julien</a
+  <div v-if="!hasTask" class="page hero">
+    <section class="hero__intro" aria-labelledby="hero-title">
+      <p class="eyebrow">a feedback loop for your work</p>
+      <h1 id="hero-title" class="hero__title">plan. run. fail well.</h1>
+      <p class="hero__lede">
+        Write the steps of a task with the minutes you expect each to take, run
+        them against the clock, then see exactly where reality drifted from the
+        plan.
+      </p>
+      <div class="btn-row hero__actions">
+        <router-link
+          :to="{ name: 'new-task' }"
+          class="btn btn--primary btn--lg"
         >
-    </p>
-    </footer>
-    -->
-  </main>
+          <AppIcon name="plus" />
+          new task
+        </router-link>
+        <button type="button" class="btn btn--lg" @click="handlePaste()">
+          <AppIcon name="clipboard" />
+          paste a list
+        </button>
+      </div>
+    </section>
+
+    <figure class="sample sheet">
+      <figcaption class="sample__caption">
+        <span class="eyebrow">step syntax</span>
+        <span class="hint"
+          >one step per line, minutes after the last <code>|</code></span
+        >
+      </figcaption>
+      <pre class="sample__code"><code>{{ example }}</code></pre>
+      <p class="hint sample__foot">
+        Paste a list like this anywhere on this page (<kbd>Ctrl</kbd>
+        <kbd>V</kbd>) to start a task from it. A leading heading becomes the
+        title.
+      </p>
+    </figure>
+  </div>
+
+  <div v-else class="page home">
+    <aside class="home__actions" aria-labelledby="home-title">
+      <header class="page-header">
+        <p class="eyebrow">logbook</p>
+        <h1 id="home-title" class="page-title">your tasks</h1>
+        <p class="page-subtitle">
+          <span class="num">{{ taskCount }}</span>
+          {{ taskCount === 1 ? 'task' : 'tasks' }} planned on this device.
+        </p>
+      </header>
+
+      <router-link
+        :to="{ name: 'new-task' }"
+        class="btn btn--primary btn--lg btn--block"
+      >
+        <AppIcon name="plus" />
+        new task
+      </router-link>
+
+      <div class="paste">
+        <p class="hint">
+          Or paste a markdown list anywhere here: <code>- Step | 5</code>
+        </p>
+        <button type="button" class="btn btn--block" @click="handlePaste()">
+          <AppIcon name="clipboard" />
+          paste a list
+        </button>
+      </div>
+
+      <div class="home__danger">
+        <button type="button" class="btn btn--ghost clear" @click="resetTasks">
+          <AppIcon name="trash" :size="16" />
+          clear the list
+        </button>
+      </div>
+    </aside>
+
+    <section class="home__list" aria-labelledby="list-title">
+      <h2 id="list-title" class="eyebrow home__list-title">recent tasks</h2>
+      <task-list />
+    </section>
+  </div>
 </template>
 
 <style scoped>
-main {
+/* ---------- First run ---------- */
+
+.hero {
+  align-content: center;
+  min-height: 70dvh;
+  gap: var(--space-8);
+}
+
+.hero__intro {
+  display: grid;
+  gap: var(--space-4);
+  max-width: 40rem;
+}
+
+.hero__title {
+  font-size: var(--text-display);
+  line-height: 1;
+  letter-spacing: -0.03em;
+}
+
+.hero__lede {
+  max-width: 52ch;
+  font-size: var(--text-lg);
+  color: var(--color-ink-muted);
+}
+
+.hero__actions {
+  margin-top: var(--space-3);
+}
+
+.sample {
+  display: grid;
+  overflow: hidden;
+  max-width: 40rem;
+}
+
+.sample__caption {
   display: flex;
-  flex-direction: column;
+  flex-wrap: wrap;
+  align-items: baseline;
   justify-content: space-between;
-  height: 100%;
+  gap: var(--space-2);
+  padding: var(--space-3) var(--space-4);
+  border-bottom: 1px solid var(--color-rule);
 }
 
-.content-tasks {
-  flex: 1;
+.sample__code {
+  padding: var(--space-4);
+  overflow-x: auto;
+  font-family: var(--font-mono);
+  font-size: var(--text-sm);
+  line-height: 1.8;
+  background: var(--color-surface-sunken);
 }
 
-.new-task-container {
-  display: flex;
-  flex-direction: column;
-  justify-content: center;
-  align-items: center;
+.sample__foot {
+  padding: var(--space-3) var(--space-4);
+  border-top: 1px solid var(--color-rule);
 }
 
-.paste-hint {
-  margin: 1rem;
+code {
+  font-family: var(--font-mono);
+  font-size: 0.92em;
 }
 
-.paste-hint .message-body {
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
+/* ---------- With tasks ---------- */
+
+.home {
+  align-items: start;
 }
 
-.description-hint {
-  margin: 2rem 1rem;
-  padding: 1.5rem;
-  text-align: center;
-  background-color: #f5f5f5;
-  border-radius: 0.5rem;
-  max-width: 400px;
+.home__actions {
+  display: grid;
+  gap: var(--space-5);
 }
 
-.task-list {
-  max-height: 60vh;
-  overflow-y: auto;
-  margin: 0 1rem;
-  border-radius: 0.3rem;
+.paste {
+  display: grid;
+  gap: var(--space-2);
 }
 
-footer {
-  text-align: center;
-  padding-bottom: 0.5rem;
+.home__danger {
+  padding-top: var(--space-3);
+  border-top: 1px solid var(--color-rule);
 }
 
-footer img {
-  vertical-align: middle;
+.clear {
+  padding-inline: var(--space-2);
+  font-weight: 400;
+  color: var(--color-ink-muted);
+}
+
+.clear:hover,
+.clear:focus-visible {
+  color: var(--color-danger);
+  background: var(--color-danger-soft);
+}
+
+.home__list {
+  display: grid;
+  gap: var(--space-3);
+  min-width: 0;
+}
+
+@media (min-width: 48rem) {
+  .home {
+    grid-template-columns: minmax(15rem, 18rem) minmax(0, 1fr);
+    gap: var(--space-8);
+  }
+
+  .home__actions {
+    position: sticky;
+    top: var(--space-5);
+  }
+}
+
+@media (min-width: 64rem) {
+  .hero {
+    grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr);
+    align-items: center;
+  }
 }
 </style>
