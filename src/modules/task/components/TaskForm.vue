@@ -1,7 +1,6 @@
 <script setup lang="ts">
 import AppIcon from '@/components/AppIcon.vue'
 import EstimationTimeArrival from '@/components/EstimationTimeArrival.vue'
-import VarianceBar from '@/components/VarianceBar.vue'
 import { computed, ref } from 'vue'
 import { useRouter } from 'vue-router'
 import type { Stepable } from '../interfaces/stepable'
@@ -51,6 +50,13 @@ const totalEstimation = computed(() =>
 const longestStep = computed(() =>
   Math.max(0, ...steps.value.map((step) => step.estimation))
 )
+
+/* Floor keeps a 0-minute step visible as a sliver instead of vanishing. */
+const MIN_BAR_RATIO = 0.01
+const barRatio = (estimation: number) =>
+  longestStep.value > 0
+    ? Math.max(estimation / longestStep.value, MIN_BAR_RATIO)
+    : MIN_BAR_RATIO
 
 const backTo = computed(() =>
   props.initialTask
@@ -126,14 +132,20 @@ const isValid = computed(() => title.value && steps.value.length > 0)
         <section class="editor__preview" aria-labelledby="plan-preview-title">
           <h2 id="plan-preview-title" class="eyebrow">plan preview</h2>
           <ol v-if="steps.length" role="list" class="preview-list">
-            <li v-for="(step, index) in steps" :key="step.id" class="preview-row">
+            <li
+              v-for="(step, index) in steps"
+              :key="step.id"
+              class="preview-row"
+            >
               <span class="preview-row__index num muted">{{ index + 1 }}</span>
               <span class="preview-row__title">{{ step.title }}</span>
-              <span class="preview-row__est num">{{ step.estimation }} min</span>
-              <VarianceBar
+              <span class="preview-row__est num"
+                >{{ step.estimation }} min</span
+              >
+              <span
                 class="preview-row__bar"
-                :estimation="step.estimation"
-                :scale="longestStep"
+                aria-hidden="true"
+                :style="{ transform: `scaleX(${barRatio(step.estimation)})` }"
               />
             </li>
           </ol>
@@ -238,10 +250,24 @@ const isValid = computed(() => title.value && steps.value.length > 0)
 
 .preview-row__est {
   font-size: var(--text-sm);
+  font-weight: 600;
+  color: var(--color-ink);
 }
 
+/* Solid, square-ended fill: reads as a measured plan, not a loading skeleton. */
 .preview-row__bar {
   grid-column: 2 / -1;
+  height: 0.375rem;
+  background: var(--color-actual);
+  /* scaleX, not width: resizing stays on the compositor while typing. */
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-in-out);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .preview-row__bar {
+    transition: none;
+  }
 }
 
 .preview-empty code {
