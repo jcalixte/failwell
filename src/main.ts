@@ -4,6 +4,7 @@ import { createApp } from 'vue'
 import App from './App.vue'
 import { router } from './router'
 import VueDiff from 'vue-diff'
+import { registerSW } from 'virtual:pwa-register'
 
 import '@fontsource/ibm-plex-mono/400.css'
 import '@fontsource/ibm-plex-mono/600.css'
@@ -17,3 +18,5 @@ createApp(App)
   .use(router)
   .use(VueDiff)
   .mount('#app')
+
+registerSW({ immediate: true })
