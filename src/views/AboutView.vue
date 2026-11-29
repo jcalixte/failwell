@@ -179,6 +179,20 @@ import AppIcon from '@/components/AppIcon.vue'
       </p>
     </section>
 
+    <section class="about__section" aria-labelledby="references">
+      <h2 id="references">References</h2>
+      <ul class="about__list">
+        <li>
+          <a
+            href="https://www.hbs.edu/faculty/Pages/item.aspx?num=64186"
+            target="_blank"
+            rel="noopener noreferrer"
+            >Harvard Business School faculty publication</a
+          >
+        </li>
+      </ul>
+    </section>
+
     <footer class="about__section about__author" aria-labelledby="author">
       <h2 id="author">Author</h2>
       <p>
