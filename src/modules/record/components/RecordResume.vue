@@ -34,42 +34,44 @@ const varianceLabel = computed(() => {
 </script>
 
 <template>
-  <section
-    class="record-resume sheet"
-    :class="isSuperiorToEstimation ? 'is-over' : 'is-within'"
-    v-if="record.end"
-    aria-labelledby="record-resume-title"
-  >
-    <header class="record-resume__head">
-      <p class="eyebrow">closing ceremony</p>
-      <h2 id="record-resume-title" class="record-resume__title">
-        <span class="record-resume__glyph" aria-hidden="true">{{
-          isSuperiorToEstimation ? '!' : '✓'
-        }}</span>
-        {{ isSuperiorToEstimation ? 'over the plan' : 'within the plan' }}
-      </h2>
-    </header>
+  <Transition name="ceremony">
+    <section
+      class="record-resume sheet"
+      :class="isSuperiorToEstimation ? 'is-over' : 'is-within'"
+      v-if="record.end"
+      aria-labelledby="record-resume-title"
+    >
+      <header class="record-resume__head">
+        <p class="eyebrow">closing ceremony</p>
+        <h2 id="record-resume-title" class="record-resume__title">
+          <span class="record-resume__glyph" aria-hidden="true">{{
+            isSuperiorToEstimation ? '!' : '✓'
+          }}</span>
+          {{ isSuperiorToEstimation ? 'over the plan' : 'within the plan' }}
+        </h2>
+      </header>
 
-    <dl class="record-resume__figures">
-      <div>
-        <dt class="eyebrow">took</dt>
-        <dd class="num">{{ duration }} min</dd>
-      </div>
-      <div>
-        <dt class="eyebrow">planned</dt>
-        <dd class="num">{{ totalEstimation }} min</dd>
-      </div>
-      <div class="record-resume__variance">
-        <dt class="eyebrow">variance</dt>
-        <dd class="num">{{ varianceLabel }}</dd>
-      </div>
-    </dl>
+      <dl class="record-resume__figures">
+        <div>
+          <dt class="eyebrow">took</dt>
+          <dd class="num">{{ duration }} min</dd>
+        </div>
+        <div>
+          <dt class="eyebrow">planned</dt>
+          <dd class="num">{{ totalEstimation }} min</dd>
+        </div>
+        <div class="record-resume__variance">
+          <dt class="eyebrow">variance</dt>
+          <dd class="num">{{ varianceLabel }}</dd>
+        </div>
+      </dl>
 
-    <p class="record-resume__sentence muted">
-      The task took {{ duration }} minutes instead of
-      {{ totalEstimation }} minutes.
-    </p>
-  </section>
+      <p class="record-resume__sentence muted">
+        The task took {{ duration }} minutes instead of
+        {{ totalEstimation }} minutes.
+      </p>
+    </section>
+  </Transition>
 </template>
 
 <style scoped>
@@ -132,5 +134,26 @@ const varianceLabel = computed(() => {
 
 .record-resume__sentence {
   font-size: var(--text-sm);
+}
+
+/*
+ * Signature moment: the closing ceremony rises in once, when the last Step
+ * finishes. No `appear`, so a finished record renders instantly on revisit.
+ */
+.ceremony-enter-active {
+  transition:
+    opacity var(--duration-signature) var(--ease-out),
+    transform var(--duration-signature) var(--ease-out);
+}
+
+.ceremony-enter-from {
+  opacity: 0;
+  transform: translateY(12px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .ceremony-enter-from {
+    transform: none;
+  }
 }
 </style>
