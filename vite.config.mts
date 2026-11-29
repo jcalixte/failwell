@@ -98,11 +98,9 @@ export default defineConfig({
   css: {
     preprocessorOptions: {
       scss: {
-        api: 'modern',
         silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
       },
       sass: {
-        api: 'modern',
         silenceDeprecations: ['import', 'global-builtin', 'color-functions', 'if-function']
       }
     }

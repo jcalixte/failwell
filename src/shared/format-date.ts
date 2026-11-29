@@ -1,6 +1,6 @@
 import type { ISODate } from './types/date'
 
-export const isTimeSpeedUp = () => process.env.NODE_ENV === 'development'
+export const isTimeSpeedUp = () => import.meta.env.MODE === 'development'
 
 export const formatDate = (date: Date | string) =>
   new Date(date).toLocaleString()

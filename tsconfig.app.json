@@ -5,7 +5,6 @@
   "compilerOptions": {
     "composite": true,
     "lib": ["ESNext", "es2019", "dom"],
-    "baseUrl": ".",
     "paths": {
       "@/*": ["./src/*"]
     }
