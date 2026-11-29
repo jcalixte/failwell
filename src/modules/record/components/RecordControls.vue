@@ -7,6 +7,7 @@ import { computed, onUnmounted, ref } from 'vue'
 import type { TaskRecord } from '../models/task-record'
 import { useTaskRecordStore } from '../stores/useTaskRecordStore'
 import NewStepsForm from '@/modules/task/components/NewStepsForm.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import type { Stepable } from '@/modules/task/interfaces/stepable'
 
 const props = defineProps<{
@@ -50,6 +51,10 @@ const hasStarted = computed(
 
 const canStart = computed(
   () => !record.value.currentStepId && !hasStarted.value
+)
+
+const isOnLastStep = computed(
+  () => !!record.value.currentStepId && getNextStepId() === null
 )
 
 const startRecording = () => {
@@ -131,60 +136,78 @@ onUnmounted(() => {
 </script>
 
 <template>
-  <div class="columns record-controls">
-    <div class="column buttons has-addons">
-      <template v-if="record && record.currentStepId">
-        <button
-          class="button is-primary is-light"
-          v-if="record.breakTime"
-          @click="recordStore.resume(taskId)"
-        >
-          <img src="/icons/start.svg" alt="resume" />
-        </button>
-        <button
-          class="button is-primary is-light"
-          v-else
-          @click="recordStore.pause(taskId)"
-        >
-          <img src="/icons/pause.svg" alt="pause" />
-        </button>
-      </template>
-
+  <div class="record-controls" role="group" aria-label="Session controls">
+    <div class="record-controls__main">
       <template v-if="!record || !record.end">
         <button
           v-if="canStart"
+          type="button"
+          class="btn btn--primary btn--lg"
+          aria-keyshortcuts="s"
           @click="startRecording"
-          class="button is-primary is-light"
         >
-          <img src="/icons/start.svg" alt="start" />
+          <AppIcon name="play" />
+          start session
+          <kbd class="shortcut">s</kbd>
         </button>
         <button
-          class="button is-primary is-light"
-          v-else-if="!record.breakTime"
+          v-else-if="!record.breakTime && record.currentStepId"
+          type="button"
+          class="btn btn--primary btn--lg"
+          aria-keyshortcuts="n"
           @click="nextStep"
         >
-          <img src="/icons/next.svg" alt="next" />
+          <AppIcon :name="isOnLastStep ? 'check' : 'next'" />
+          {{ isOnLastStep ? 'finish' : 'next step' }}
+          <kbd class="shortcut">n</kbd>
+        </button>
+      </template>
+
+      <template v-if="record && record.currentStepId">
+        <button
+          v-if="record.breakTime"
+          type="button"
+          class="btn btn--primary btn--lg"
+          aria-keyshortcuts="p"
+          @click="recordStore.resume(taskId)"
+        >
+          <AppIcon name="play" />
+          resume
+          <kbd class="shortcut">p</kbd>
+        </button>
+        <button
+          v-else
+          type="button"
+          class="btn"
+          aria-keyshortcuts="p"
+          @click="recordStore.pause(taskId)"
+        >
+          <AppIcon name="pause" />
+          pause
+          <kbd class="shortcut">p</kbd>
         </button>
       </template>
 
       <button
         v-if="!record.end && record.currentStepId"
-        class="button is-primary is-light"
+        type="button"
+        class="btn btn--ghost btn--icon"
+        title="update plan"
         @click="editStepsForm"
       >
-        <img src="/icons/plus.svg" alt="plus" />
-      </button>
-
-      <button v-if="hasStarted" class="button is-warning" @click="reset">
-        <img src="/icons/recycle.svg" alt="reset" />
+        <AppIcon name="list-plus" label="update plan" />
       </button>
     </div>
 
-    <div class="column message">
-      <p><kbd>s</kbd>: start record</p>
-      <p><kbd>n</kbd>: next step</p>
-      <p><kbd>p</kbd>: pause/resume</p>
-    </div>
+    <button
+      v-if="hasStarted"
+      type="button"
+      class="btn btn--danger record-controls__reset"
+      @click="reset"
+    >
+      <AppIcon name="reset" />
+      reset
+    </button>
   </div>
   <NewStepsForm
     v-if="task"
@@ -195,19 +218,39 @@ onUnmounted(() => {
   />
 </template>
 
-<style scoped lang="scss">
-.buttons {
+<style scoped>
+.record-controls {
   display: flex;
-  justify-content: center;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
 }
 
-.message {
+.record-controls__main {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: var(--space-2);
+}
+
+.record-controls__reset {
+  margin-inline-start: auto;
+}
+
+.shortcut {
   display: none;
 }
 
-@media screen and (min-width: 769px) {
-  .message {
-    display: block;
+.btn--primary .shortcut {
+  border-color: color-mix(in srgb, var(--color-on-primary) 45%, transparent);
+  background: transparent;
+  color: var(--color-on-primary);
+}
+
+@media (min-width: 48rem) {
+  .shortcut {
+    display: inline-block;
   }
 }
 </style>

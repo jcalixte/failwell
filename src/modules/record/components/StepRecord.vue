@@ -3,6 +3,8 @@ import { useTaskStore } from '@/modules/task/stores/useTask.store'
 import { formatDiffInMinutes } from '@/shared/format-date'
 import { toISODate } from '@/shared/types/date'
 import { computed, nextTick, onUnmounted, ref } from 'vue'
+import VarianceBar from '@/components/VarianceBar.vue'
+import AppIcon from '@/components/AppIcon.vue'
 import { useTaskRecordStore } from '../stores/useTaskRecordStore'
 import { is10PercentOffThanEstimation } from '@/modules/record/services/compare-with-estimation'
 
@@ -11,6 +13,8 @@ const props = defineProps<{
   stepId: string
   stepNumber: number
   isLastCompletedStep?: boolean
+  /** Minutes mapped to a full VarianceBar, shared by sibling rows. */
+  scale: number
 }>()
 
 const taskStore = useTaskStore()
@@ -87,6 +91,22 @@ function startEditing() {
   })
 }
 
+const durationButtonRef = ref<HTMLButtonElement | null>(null)
+
+function focusDurationButton() {
+  nextTick(() => durationButtonRef.value?.focus())
+}
+
+function confirmEditFromKeyboard() {
+  confirmEdit()
+  focusDurationButton()
+}
+
+function cancelEditFromKeyboard() {
+  cancelEdit()
+  focusDurationButton()
+}
+
 function confirmEdit() {
   if (editedDuration.value >= 1) {
     recordStore.updateStepDuration({
@@ -101,140 +121,325 @@ function confirmEdit() {
 function cancelEdit() {
   isEditing.value = false
 }
+
+const isDone = computed(() => !!stepRecord.value?.end)
+const isPaused = computed(() => isCurrentStep.value && isInBreakTime.value)
+const isActive = computed(() => isCurrentStep.value && !isInBreakTime.value)
+
+const status = computed(() => {
+  if (isDone.value && isOffEstimation.value) {
+    return { glyph: '!', label: 'done, off estimation', key: 'flagged' }
+  }
+  if (isDone.value) {
+    return { glyph: '✓', label: 'done', key: 'done' }
+  }
+  if (isPaused.value) {
+    return { glyph: '⏸', label: 'paused', key: 'paused' }
+  }
+  if (isActive.value) {
+    return { glyph: '▶', label: 'in progress', key: 'active' }
+  }
+  return { glyph: '·', label: 'pending', key: 'pending' }
+})
+
+const delta = computed(() => {
+  if (step.value === null || duration.value === null) {
+    return null
+  }
+  return duration.value - step.value.estimation
+})
+
+const deltaLabel = computed(() => {
+  if (delta.value === null) {
+    return ''
+  }
+  if (delta.value > 0) {
+    return `+${delta.value}`
+  }
+  if (delta.value < 0) {
+    return `−${Math.abs(delta.value)}`
+  }
+  return '±0'
+})
+
+const isOver = computed(
+  () => isOffEstimation.value && delta.value !== null && delta.value > 0
+)
 </script>
 
 <template>
-  <tr v-if="step" class="step-record">
-    <td class="td-rank">
-      <div class="rank">
-        <template v-if="isCurrentStep">
-          <img
-            v-show="record?.breakTime"
-            src="/icons/pause.svg"
-            alt="in pause"
-            class="in-pause"
-          />
-          <div v-show="!record?.breakTime" class="blob green"></div>
-        </template>
-        <span v-else>
-          {{ stepNumber }}
-        </span>
-      </div>
-    </td>
-    <td class="status">
-      <span v-if="!stepRecord?.end">⌛</span>
-      <span v-else-if="isOffEstimation">❓</span>
-      <span v-else>✅</span>
-    </td>
-    <td class="step-title">
+  <li
+    v-if="step"
+    class="step-record"
+    :class="[`is-${status.key}`, { 'is-current': isCurrentStep }]"
+    :aria-current="isCurrentStep ? 'step' : undefined"
+  >
+    <span class="step-record__status">
+      <span class="glyph" aria-hidden="true">{{ status.glyph }}</span>
+      <span class="visually-hidden">{{ status.label }}</span>
+    </span>
+
+    <span class="step-record__title">
+      <span class="step-record__number num" aria-hidden="true">{{
+        stepNumber
+      }}</span>
+      <span class="visually-hidden">step {{ stepNumber }}:</span>
       {{ step.title }}
-    </td>
-    <td class="estimation minutes">{{ step.estimation }} min</td>
-    <td class="minutes" v-if="stepRecord">
-      <template v-if="isEditing">
-        <input
-          ref="durationInputRef"
-          type="number"
-          min="1"
-          v-model.number="editedDuration"
-          @blur="confirmEdit"
-          @keydown.enter="confirmEdit"
-          @keydown.escape="cancelEdit"
-          class="input is-small duration-input"
-        />
-        min
+    </span>
+
+    <span class="step-record__cell step-record__estimation num">
+      <span class="cell-label">est</span>
+      {{ step.estimation }} min
+    </span>
+
+    <span class="step-record__cell step-record__actual num">
+      <span class="cell-label">actual</span>
+      <template v-if="stepRecord">
+        <template v-if="isEditing">
+          <input
+            ref="durationInputRef"
+            type="number"
+            min="1"
+            v-model.number="editedDuration"
+            :aria-label="`actual minutes for ${step.title}`"
+            @blur="confirmEdit"
+            @keydown.enter="confirmEditFromKeyboard"
+            @keydown.escape="cancelEditFromKeyboard"
+            class="input duration-input"
+          />
+          min
+        </template>
+        <button
+          v-else-if="isEditable"
+          ref="durationButtonRef"
+          type="button"
+          class="duration-edit"
+          :aria-label="`edit actual duration of ${step.title}: ${duration} min`"
+          @click="startEditing"
+        >
+          {{ duration }} min
+          <AppIcon name="edit" :size="14" />
+        </button>
+        <template v-else>{{ duration }} min</template>
       </template>
-      <span
-        v-else
-        :class="{ 'is-editable': isEditable }"
-        @click="isEditable && startEditing()"
-      >
-        {{ duration }} min
-      </span>
-    </td>
-    <td v-else></td>
-  </tr>
+      <template v-else>
+        <span class="muted" aria-hidden="true">—</span>
+        <span class="visually-hidden">not started</span>
+      </template>
+    </span>
+
+    <span
+      class="step-record__cell step-record__delta num"
+      :class="{ 'is-over': isOver }"
+    >
+      <template v-if="delta !== null">
+        <span class="cell-label">Δ</span>
+        {{ deltaLabel }}
+        <span class="visually-hidden">min</span>
+      </template>
+    </span>
+
+    <span class="step-record__bar">
+      <VarianceBar
+        :estimation="step.estimation"
+        :actual="duration"
+        :scale="scale"
+        :running="isActive"
+      />
+    </span>
+  </li>
 </template>
 
 <style scoped lang="scss">
-$family-monospace: 'Oxygen Mono', monospace;
-
-$family-primary: $family-monospace;
-$primary: #192a56;
-$info: #40739e;
-$link: #2f3640;
-$danger: #c23616;
-$warning: #fbc531;
-$blob-size: 15px;
-$blob-color: $link;
-
-.in-pause {
-  height: $blob-size;
-  width: $blob-size;
-}
-
 .step-record {
-  .status {
-    text-align: center;
+  display: grid;
+  grid-template-columns: var(--space-6) repeat(3, minmax(0, 1fr));
+  grid-template-areas:
+    'status title title title'
+    '. est actual delta'
+    '. bar bar bar';
+  column-gap: var(--space-2);
+  row-gap: var(--space-1);
+  align-items: baseline;
+  padding: var(--space-3) var(--space-3) var(--space-3) var(--space-2);
+  border-bottom: 1px solid var(--color-rule);
+  border-left: 3px solid transparent;
+}
 
-    div {
-      margin: auto;
-    }
-  }
+.step-record.is-current {
+  background: var(--color-primary-soft);
+  border-left-color: var(--color-primary);
+}
 
-  .rank {
-    text-align: right;
-    display: flex;
-    justify-content: end;
-    align-items: center;
-    min-height: 30px;
-  }
+.step-record__status {
+  grid-area: status;
+  font-family: var(--font-mono);
+  font-weight: 600;
+  text-align: center;
+}
 
-  .blob {
-    border-radius: 50%;
-    height: $blob-size;
-    width: $blob-size;
-    background: $blob-color;
-    box-shadow: 0 0 0 0 $blob-color;
-    animation: pulse 2s infinite;
-  }
+.glyph {
+  display: inline-block;
+  min-width: 1.2em;
+}
 
-  .step-title {
-    padding-right: 1rem;
-  }
+.is-pending .glyph {
+  color: var(--color-ink-muted);
+}
 
-  .minutes {
-    text-align: right;
-  }
+.is-active .glyph {
+  color: var(--color-primary);
+  animation: glyph-pulse 1.6s ease-in-out infinite;
+}
 
-  .is-editable {
-    cursor: pointer;
-    text-decoration: underline dotted;
-    &:hover {
-      opacity: 0.7;
-    }
-  }
+.is-done .glyph {
+  color: var(--color-success);
+}
 
-  .duration-input {
-    width: 60px;
-    display: inline-block;
+.is-flagged .glyph {
+  color: var(--color-signal-text);
+}
+
+.step-record__title {
+  grid-area: title;
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
+.step-record__number {
+  margin-right: var(--space-2);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.step-record__cell {
+  font-size: var(--text-sm);
+}
+
+/* Narrow: numbers sit on one line under the title. */
+.step-record__estimation {
+  grid-area: est;
+}
+
+.step-record__actual {
+  grid-area: actual;
+}
+
+.step-record__delta {
+  grid-area: delta;
+  justify-self: end;
+}
+
+.cell-label {
+  margin-right: var(--space-1);
+  font-size: var(--text-xs);
+  color: var(--color-ink-muted);
+}
+
+.step-record__delta.is-over {
+  color: var(--color-signal-text);
+  font-weight: 600;
+}
+
+.step-record__bar {
+  grid-area: bar;
+  align-self: center;
+  padding-top: var(--space-1);
+}
+
+.duration-edit {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--space-1);
+  min-height: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  padding: 0 var(--space-2);
+  border: 1px dashed var(--color-border-strong);
+  border-radius: var(--radius-sm);
+  background: var(--color-surface);
+  font-family: var(--font-mono);
+  font-variant-numeric: tabular-nums;
+  cursor: pointer;
+  transition: background-color var(--duration-fast) var(--ease-out);
+
+  &:hover {
+    background: var(--color-surface-sunken);
   }
 }
 
-@keyframes pulse {
-  0% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 $blob-color;
+.duration-input {
+  display: inline-block;
+  width: 5rem;
+  min-height: var(--target-min);
+  margin-block: calc(-1 * var(--space-3));
+  font-family: var(--font-mono);
+}
+
+/* Wide: one ledger row, columns shared with the header via --ledger-cols. */
+@container ledger (min-width: 40rem) {
+  .step-record {
+    grid-template-columns: var(--ledger-cols);
+    grid-template-areas: none;
+    align-items: center;
+    row-gap: 0;
   }
 
-  70% {
-    transform: scale(1);
-    box-shadow: 0 0 0 10px rgba(51, 217, 178, 0);
+  .step-record__status,
+  .step-record__title,
+  .step-record__estimation,
+  .step-record__actual,
+  .step-record__delta,
+  .step-record__bar {
+    grid-area: auto;
+    grid-row: 1;
   }
 
-  100% {
-    transform: scale(0.95);
-    box-shadow: 0 0 0 0 rgba(51, 217, 178, 0);
+  .step-record__status {
+    grid-column: 1;
+  }
+
+  .step-record__title {
+    grid-column: 2;
+  }
+
+  .step-record__estimation {
+    grid-column: 3;
+  }
+
+  .step-record__actual {
+    grid-column: 4;
+  }
+
+  .step-record__delta {
+    grid-column: 5;
+  }
+
+  .step-record__bar {
+    grid-column: 6;
+    padding-top: 0;
+  }
+
+  .step-record__estimation,
+  .step-record__actual,
+  .step-record__delta {
+    justify-self: end;
+    text-align: right;
+  }
+
+  .cell-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    overflow: hidden;
+    clip: rect(0, 0, 0, 0);
+    white-space: nowrap;
+  }
+}
+
+@keyframes glyph-pulse {
+  50% {
+    opacity: 0.35;
   }
 }
 </style>

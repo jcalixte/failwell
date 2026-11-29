@@ -18,15 +18,70 @@ const numberOfFinishedSteps = computed(
     Object.values(record.value?.stepRecords ?? {}).filter((step) => !!step.end)
       .length
 )
+
+const segments = computed(() =>
+  (task.value?.steps ?? []).map((step) => {
+    if (record.value?.stepRecords?.[step.id]?.end) {
+      return { id: step.id, state: 'done' }
+    }
+    if (record.value?.currentStepId === step.id) {
+      return { id: step.id, state: 'current' }
+    }
+    return { id: step.id, state: 'pending' }
+  })
+)
 </script>
 
 <template>
-  <progress
-    v-if="task && record"
-    class="progress is-primary"
-    :value="numberOfFinishedSteps"
-    :max="task.steps.length ?? 0"
-  >
-    {{ numberOfFinishedSteps }}/{{ task.steps.length }}
-  </progress>
+  <div v-if="task && record" class="record-progress">
+    <p class="record-progress__label num">
+      {{ numberOfFinishedSteps }} / {{ task.steps.length }}
+      <span class="muted">steps</span>
+    </p>
+    <div class="record-progress__bar" aria-hidden="true">
+      <span
+        v-for="segment in segments"
+        :key="segment.id"
+        class="segment"
+        :class="`segment--${segment.state}`"
+      />
+    </div>
+  </div>
 </template>
+
+<style scoped>
+.record-progress {
+  display: grid;
+  gap: var(--space-2);
+  min-width: 0;
+}
+
+.record-progress__label {
+  font-size: var(--text-sm);
+  font-weight: 600;
+}
+
+.record-progress__bar {
+  display: flex;
+  gap: 2px;
+  height: var(--space-2);
+}
+
+.segment {
+  flex: 1 1 0;
+  min-width: 2px;
+  border-radius: 1px;
+  background: var(--color-track);
+  box-shadow: inset 0 0 0 1px var(--color-rule);
+}
+
+.segment--done {
+  background: var(--color-actual);
+  box-shadow: none;
+}
+
+.segment--current {
+  background: var(--color-primary-soft);
+  box-shadow: inset 0 0 0 1px var(--color-actual);
+}
+</style>

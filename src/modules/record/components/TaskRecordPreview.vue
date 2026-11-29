@@ -1,4 +1,5 @@
 <script setup lang="ts">
+import AppIcon from '@/components/AppIcon.vue'
 import { computed } from 'vue'
 import { useTaskRecordMetadata } from '../hooks/useTaskRecordMetadata'
 import { useTaskRecordStore } from '../stores/useTaskRecordStore'
@@ -11,30 +12,27 @@ const recordStore = useTaskRecordStore()
 
 const taskRecord = computed(() => recordStore.getTaskRecord(props.taskId))
 const { duration } = useTaskRecordMetadata(taskRecord)
+const hasStarted = computed(
+  () => Object.keys(taskRecord.value?.stepRecords ?? {}).length > 0
+)
 </script>
 
 <template>
-  <div class="task-record-preview">
-    <div v-if="taskRecord !== null">
-      Last record took {{ duration }} minutes.
-    </div>
-    <div v-else>No record yet.</div>
-  </div>
+  <p class="task-record-preview muted">
+    <AppIcon name="history" :size="16" />
+    <span v-if="taskRecord?.end">
+      Last record took <span class="num">{{ duration }}</span> minutes.
+    </span>
+    <span v-else-if="hasStarted">Session in progress.</span>
+    <span v-else>No record yet.</span>
+  </p>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .task-record-preview {
-  margin: auto;
-  display: flex;
-  justify-content: space-around;
+  display: inline-flex;
   align-items: center;
-  flex-wrap: wrap;
-  gap: 1rem;
-
-  .task-record-link-container {
-    display: flex;
-    align-items: center;
-    gap: 1rem;
-  }
+  gap: var(--space-2);
+  font-size: var(--text-sm);
 }
 </style>
