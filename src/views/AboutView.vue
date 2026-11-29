@@ -198,7 +198,7 @@ import AppIcon from '@/components/AppIcon.vue'
       <p>
         Fail Well was created by
         <a
-          href="https://juliencalixte.eu"
+          href="https://apoena.dev"
           target="_blank"
           rel="noopener noreferrer"
           >Julien Calixte</a
