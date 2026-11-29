@@ -85,17 +85,6 @@ a:hover {
   color: var(--color-ink);
 }
 
-@media (prefers-reduced-motion: reduce) {
-  *,
-  *::before,
-  *::after {
-    animation-duration: 0.01ms !important;
-    animation-iteration-count: 1 !important;
-    transition-duration: 0.01ms !important;
-    scroll-behavior: auto !important;
-  }
-}
-
 /* ------------------------------------------------------------------ */
 /* Utilities                                                           */
 /* ------------------------------------------------------------------ */
@@ -231,7 +220,7 @@ a:hover {
   transition:
     background-color var(--duration-fast) var(--ease-out),
     border-color var(--duration-fast) var(--ease-out),
-    transform var(--duration-fast) var(--ease-out);
+    transform var(--duration-press) var(--ease-out);
 }
 
 .btn:hover {
@@ -240,7 +229,7 @@ a:hover {
 }
 
 .btn:active {
-  transform: translateY(1px);
+  transform: scale(var(--press-scale));
 }
 
 .btn:disabled,
@@ -435,12 +424,51 @@ kbd,
   box-shadow: var(--shadow-overlay);
 }
 
-.dialog::backdrop {
-  background: var(--color-backdrop);
+/*
+ * Enter and exit with transitions (interruptible), @starting-style for the
+ * first frame, allow-discrete so `display`/`overlay` wait for the exit.
+ * The closed state's duration is the exit, the [open] state's the enter.
+ */
+.dialog {
+  opacity: 0;
+  transform: translateY(8px) scale(0.98);
+  transition-property: opacity, transform, overlay, display;
+  transition-duration: var(--duration-base-exit);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
 }
 
 .dialog[open] {
-  animation: dialog-in var(--duration-base) var(--ease-out);
+  opacity: 1;
+  transform: none;
+  transition-duration: var(--duration-base);
+}
+
+@starting-style {
+  .dialog[open] {
+    opacity: 0;
+    transform: translateY(8px) scale(0.98);
+  }
+}
+
+.dialog::backdrop {
+  background: var(--color-backdrop);
+  opacity: 0;
+  transition-property: opacity, overlay, display;
+  transition-duration: var(--duration-base-exit);
+  transition-timing-function: var(--ease-out);
+  transition-behavior: allow-discrete;
+}
+
+.dialog[open]::backdrop {
+  opacity: 1;
+  transition-duration: var(--duration-base);
+}
+
+@starting-style {
+  .dialog[open]::backdrop {
+    opacity: 0;
+  }
 }
 
 .dialog__head,
@@ -472,17 +500,6 @@ kbd,
   background: var(--color-surface-sunken);
 }
 
-@keyframes dialog-in {
-  from {
-    opacity: 0;
-    transform: translateY(8px);
-  }
-  to {
-    opacity: 1;
-    transform: none;
-  }
-}
-
 /* Inline code, e.g. the `- step | minutes` syntax in prose. */
 code {
   padding: 0.1em 0.35em;
@@ -490,4 +507,25 @@ code {
   background: var(--color-surface-sunken);
   font-family: var(--font-mono);
   font-size: 0.9em;
+}
+
+/* ------------------------------------------------------------------ */
+/* Reduced motion: keep fades and colour, drop movement and loops.     */
+/* Component-specific rules live next to each component.              */
+/* ------------------------------------------------------------------ */
+
+@media (prefers-reduced-motion: reduce) {
+  .btn:active {
+    transform: none;
+  }
+
+  .dialog {
+    transform: none;
+  }
+
+  @starting-style {
+    .dialog[open] {
+      transform: none;
+    }
+  }
 }

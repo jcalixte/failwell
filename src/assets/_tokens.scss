@@ -94,11 +94,17 @@
   --focus-ring-width: 2px;
   --focus-ring-offset: 2px;
 
-  /* Motion */
-  --duration-fast: 150ms;
-  --duration-base: 220ms;
-  --duration-slow: 300ms;
-  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  /* Motion: one rhythm for the whole app. Exits run ~70% of their enter. */
+  --duration-press: 100ms; /* :active feedback */
+  --duration-fast: 150ms; /* hover, colour, small state changes */
+  --duration-fast-exit: 100ms;
+  --duration-base: 200ms; /* dialog enter */
+  --duration-base-exit: 140ms;
+  --duration-slow: 300ms; /* resizes of on-screen elements */
+  --duration-signature: 360ms; /* the closing ceremony, once per session */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1); /* enter / exit */
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1); /* on-screen move or resize */
+  --press-scale: 0.97;
 
   /* Colour: light */
   --color-bg: #f6f3ec; /* paper */
