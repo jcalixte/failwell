@@ -264,6 +264,10 @@ const isOver = computed(
   padding: var(--space-3) var(--space-3) var(--space-3) var(--space-2);
   border-bottom: 1px solid var(--color-rule);
   border-left: 3px solid transparent;
+  /* The highlight hands over to the next row when a Step finishes. */
+  transition:
+    background-color var(--duration-fast) var(--ease-out),
+    border-left-color var(--duration-fast) var(--ease-out);
 }
 
 .step-record.is-current {
@@ -289,7 +293,6 @@ const isOver = computed(
 
 .is-active .glyph {
   color: var(--color-primary);
-  animation: glyph-pulse 1.6s ease-in-out infinite;
 }
 
 .is-done .glyph {
@@ -434,12 +437,6 @@ const isOver = computed(
     overflow: hidden;
     clip: rect(0, 0, 0, 0);
     white-space: nowrap;
-  }
-}
-
-@keyframes glyph-pulse {
-  50% {
-    opacity: 0.35;
   }
 }
 </style>

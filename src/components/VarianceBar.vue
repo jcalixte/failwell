@@ -40,7 +40,9 @@ const isOver = computed(() => overWidth.value > 0)
     <div class="variance-bar__track" :style="{ width: `${trackWidth}%` }">
       <div
         class="variance-bar__actual"
-        :style="{ width: trackWidth ? `${(withinWidth / trackWidth) * 100}%` : '0' }"
+        :style="{
+          transform: `scaleX(${trackWidth ? withinWidth / trackWidth : 0})`
+        }"
       />
     </div>
     <div
@@ -77,7 +79,9 @@ const isOver = computed(() => overWidth.value > 0)
 .variance-bar__actual {
   height: 100%;
   background: var(--color-actual);
-  transition: width var(--duration-slow) var(--ease-out);
+  /* scaleX, not width: the fill grows on the compositor as minutes pass. */
+  transform-origin: left center;
+  transition: transform var(--duration-slow) var(--ease-in-out);
 }
 
 .variance-bar__over {
@@ -89,17 +93,11 @@ const isOver = computed(() => overWidth.value > 0)
     var(--color-signal-fill) 0 3px,
     color-mix(in srgb, var(--color-signal-fill) 55%, transparent) 3px 6px
   );
-  transition: width var(--duration-slow) var(--ease-out);
 }
 
-.is-running .variance-bar__actual,
-.is-running .variance-bar__over {
-  animation: bar-breathe 2s ease-in-out infinite;
-}
-
-@keyframes bar-breathe {
-  50% {
-    opacity: 0.7;
+@media (prefers-reduced-motion: reduce) {
+  .variance-bar__actual {
+    transition: none;
   }
 }
 </style>

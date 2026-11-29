@@ -73,6 +73,7 @@ const segments = computed(() =>
   border-radius: 1px;
   background: var(--color-track);
   box-shadow: inset 0 0 0 1px var(--color-rule);
+  transition: background-color var(--duration-fast) var(--ease-out);
 }
 
 .segment--done {

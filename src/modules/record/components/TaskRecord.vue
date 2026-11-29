@@ -200,7 +200,14 @@ const updateNotes = (event: Event) => {
 
 .is-running .console__glyph {
   background: var(--color-primary-soft);
-  animation: state-pulse 1.6s ease-in-out infinite;
+}
+
+/* The one live indicator while the clock runs: a slow, opacity-only pulse.
+   Pause stops it; reduced motion keeps it static. */
+@media (prefers-reduced-motion: no-preference) {
+  .is-running .console__glyph {
+    animation: state-pulse 2.4s var(--ease-in-out) infinite;
+  }
 }
 
 .is-paused .console__state {
@@ -260,8 +267,7 @@ const updateNotes = (event: Event) => {
 
 @keyframes state-pulse {
   50% {
-    opacity: 0.4;
-    transform: scale(0.88);
+    opacity: 0.55;
   }
 }
 </style>
