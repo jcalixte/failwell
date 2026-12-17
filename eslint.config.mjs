@@ -8,7 +8,7 @@ import pluginVue from 'eslint-plugin-vue'
 import { globalIgnores } from 'eslint/config'
 
 export default defineConfigWithVueTs(
-  globalIgnores(['dist/**', 'dev-dist/**', 'coverage/**', 'macos/**']),
+  globalIgnores(['dist/**', 'dev-dist/**', 'coverage/**']),
   js.configs.recommended,
   pluginVue.configs['flat/essential'],
   vueTsConfigs.recommended,
